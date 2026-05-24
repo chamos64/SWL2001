@@ -248,8 +248,33 @@ LDFLAGS += -Wl,--gc-sections # Garbage collect unused sections
 # User application sources
 #-----------------------------------------------------------------------------
 USER_APP_C_SOURCES += \
-	user_app/main.c \
 	user_app/git_version.c
+
+ifdef LOCAL_USER_APP_DIR
+USER_APP_C_SOURCES += \
+	$(LOCAL_USER_APP_DIR)/main.c \
+	$(LOCAL_USER_APP_DIR)/main_exti.c \
+	$(LOCAL_USER_APP_DIR)/lbm_display.c
+
+COMMON_C_INCLUDES += \
+	-I$(LOCAL_USER_APP_DIR)
+
+ifdef LOCAL_LVGL_DIR
+LVGL_DIR = $(LOCAL_LVGL_DIR)
+CSRCS =
+include $(LVGL_DIR)/lvgl/lvgl.mk
+USER_APP_C_SOURCES += $(CSRCS)
+COMMON_C_INCLUDES += \
+	-I$(LOCAL_LVGL_DIR)/lvgl \
+	-I$(LOCAL_LVGL_DIR)/lvgl/src \
+	-I$(LOCAL_LVGL_DIR)/gui/inc
+COMMON_C_DEFS += \
+	-DLV_CONF_INCLUDE_SIMPLE \
+	-DHAL_DBG_TRACE_INFO=SMTC_HAL_TRACE_INFO
+endif
+else
+USER_APP_C_SOURCES += \
+	user_app/main.c
 
 ifeq ($(MODEM_APP),nc)
 USER_APP_C_SOURCES += \
@@ -271,6 +296,7 @@ USER_APP_C_SOURCES += \
 	user_app/hw_modem/main_hw_modem.c\
 	user_app/hw_modem/hw_modem.c\
 	user_app/hw_modem/cmd_parser.c
+endif
 endif
 
 ifneq ($(MODEM_APP),HW_MODEM)
