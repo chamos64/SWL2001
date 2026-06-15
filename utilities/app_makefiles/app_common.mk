@@ -253,13 +253,18 @@ USER_APP_C_SOURCES += \
 ifdef LOCAL_USER_APP_DIR
 USER_APP_C_SOURCES += \
 	$(LOCAL_USER_APP_DIR)/main.c \
-	$(LOCAL_USER_APP_DIR)/main_exti.c \
-	$(LOCAL_USER_APP_DIR)/lbm_display.c
+	$(LOCAL_USER_APP_DIR)/lbm_board_leds.c \
+	$(LOCAL_USER_APP_DIR)/lbm_maintenance.c \
+	$(LOCAL_USER_APP_DIR)/lbm_modem_events.c \
+	$(LOCAL_USER_APP_DIR)/lbm_environment_payload.c
 
 COMMON_C_INCLUDES += \
 	-I$(LOCAL_USER_APP_DIR)
 
 ifdef LOCAL_LVGL_DIR
+USER_APP_C_SOURCES += \
+	$(LOCAL_USER_APP_DIR)/lbm_display.c
+
 LVGL_DIR = $(LOCAL_LVGL_DIR)
 CSRCS =
 include $(LVGL_DIR)/lvgl/lvgl.mk

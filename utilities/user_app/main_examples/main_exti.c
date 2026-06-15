@@ -53,6 +53,8 @@
 #include "smtc_hal_gpio.h"
 #include "smtc_hal_watchdog.h"
 
+#include "lr11xx_system.h"
+
 #include <string.h>
 
 /*
@@ -179,6 +181,11 @@ static void user_button_callback( void* context );
  */
 static void send_uplink_counter_on_port( uint8_t port );
 
+/**
+ * @brief Read and print LR1110 identity before the modem stack starts.
+ */
+static void print_lr1110_identity_before_modem_start( void );
+
 /*
  * -----------------------------------------------------------------------------
  * --- PUBLIC FUNCTIONS DEFINITION ---------------------------------------------
@@ -199,6 +206,7 @@ void main_exti( void )
     hal_mcu_init( );
 
     SMTC_HAL_TRACE_INFO( "EXTI example is starting \n" );
+    print_lr1110_identity_before_modem_start( );
 
     // Init the modem and use modem_event_callback as event callback, please note that the callback will be
     // called immediately after the first call to smtc_modem_run_engine because of the reset detection
@@ -435,6 +443,30 @@ void assert_smtc_modem_rc_dbg( smtc_modem_return_code_t rc )
     {
         SMTC_HAL_TRACE_INFO( "In %s - %s (line %d): %s\n", __FILE__, __func__, __LINE__,
                              xstr( SMTC_MODEM_RC_NO_EVENT ) );
+    }
+}
+
+static void print_lr1110_identity_before_modem_start( void )
+{
+    lr11xx_system_uid_t      dev_eui  = { 0 };
+    lr11xx_system_join_eui_t join_eui = { 0 };
+
+    if( lr11xx_system_read_uid( NULL, dev_eui ) == LR11XX_STATUS_OK )
+    {
+        SMTC_HAL_TRACE_ARRAY( "LR1110 DevEUI", dev_eui, LR11XX_SYSTEM_UID_LENGTH );
+    }
+    else
+    {
+        SMTC_HAL_TRACE_WARNING( "Unable to read LR1110 DevEUI before modem start\n" );
+    }
+
+    if( lr11xx_system_read_join_eui( NULL, join_eui ) == LR11XX_STATUS_OK )
+    {
+        SMTC_HAL_TRACE_ARRAY( "LR1110 JoinEUI", join_eui, LR11XX_SYSTEM_JOIN_EUI_LENGTH );
+    }
+    else
+    {
+        SMTC_HAL_TRACE_WARNING( "Unable to read LR1110 JoinEUI before modem start\n" );
     }
 }
 

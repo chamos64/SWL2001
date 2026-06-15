@@ -83,6 +83,10 @@ extern "C" {
 
 #define RADIO_SPI_ID            1
 
+// LR1110MB1DJS shield LEDs. These are Arduino A4/A5 on NUCLEO-L476RG.
+#define SMTC_LED_TX             PC_1
+#define SMTC_LED_RX             PC_0
+
 #if defined (SX126X)
 #define SX126X_RADIO_RF_SWITCH_CTRL    PA_9
 #endif

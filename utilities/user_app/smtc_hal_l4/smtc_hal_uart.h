@@ -77,6 +77,7 @@ void uart4_dma_stop_rx( void );
 
 void uart4_tx( uint8_t* buff, uint8_t len );
 void uart2_tx( uint8_t* buff, uint8_t len );
+bool uart2_rx( uint8_t* byte );
 
 #if defined( TEST_FRAMEWORK_ENABLED )
 bool bsp_uart2_rx( uint8_t* buff, uint8_t len );

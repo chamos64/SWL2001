@@ -115,7 +115,7 @@ void uart2_init( void )
     huart2.Init.WordLength             = UART_WORDLENGTH_8B;
     huart2.Init.StopBits               = UART_STOPBITS_1;
     huart2.Init.Parity                 = UART_PARITY_NONE;
-    huart2.Init.Mode                   = UART_MODE_TX;
+    huart2.Init.Mode                   = UART_MODE_TX_RX;
     huart2.Init.HwFlowCtl              = UART_HWCONTROL_NONE;
     huart2.Init.OverSampling           = UART_OVERSAMPLING_16;
     huart2.Init.OneBitSampling         = UART_ONE_BIT_SAMPLE_DISABLE;
@@ -151,6 +151,11 @@ void uart4_tx( uint8_t* buff, uint8_t len )
 void uart2_tx( uint8_t* buff, uint8_t len )
 {
     HAL_UART_Transmit( &huart2, ( uint8_t* ) buff, len, 0xffffff );
+}
+
+bool uart2_rx( uint8_t* byte )
+{
+    return HAL_UART_Receive( &huart2, byte, 1, 0 ) == HAL_OK;
 }
 
 void HAL_UART_MspInit( UART_HandleTypeDef* huart )
