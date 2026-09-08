@@ -254,6 +254,8 @@ ifdef LOCAL_USER_APP_DIR
 USER_APP_C_SOURCES += \
 	$(LOCAL_USER_APP_DIR)/main.c \
 	$(LOCAL_USER_APP_DIR)/lbm_board_leds.c \
+	$(LOCAL_USER_APP_DIR)/lbm_ds18b20.c \
+	$(LOCAL_USER_APP_DIR)/lbm_epaper.c \
 	$(LOCAL_USER_APP_DIR)/lbm_maintenance.c \
 	$(LOCAL_USER_APP_DIR)/lbm_modem_events.c \
 	$(LOCAL_USER_APP_DIR)/lbm_environment_payload.c
